@@ -1,90 +1,181 @@
-{
-  "layer": "top",
-  "position": "bottom",
-  "height": 28,
+[
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  TOP BAR  —  workspaces · window title · clock          ║
+  // ╚══════════════════════════════════════════════════════════╝
+  {
+    "name": "topbar",
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "margin-top": 4,
+    "margin-left": 8,
+    "margin-right": 8,
 
-  "modules-left": [
-    "clock",
-    "cpu",
-    "memory",
-    "backlight"
-  ],
+    "modules-left":   ["hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right":  ["clock"],
 
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
+    // ── Workspaces ──────────────────────────────────────────
+    "hyprland/workspaces": {
+      "disable-scroll": true,
+      "all-outputs": true,
+      "format": "{id}",
+      "on-click": "activate",
+      "persistent-workspaces": {
+        "*": [1, 2, 3, 4, 5]
+      }
+    },
 
-  "modules-right": [
-    "bluetooth",
-    "pulseaudio",
-    "network",
-    "battery"
-  ],
+    // ── Active window title ─────────────────────────────────
+    "hyprland/window": {
+      "format": "{}",
+      "max-length": 64,
+      "separate-outputs": true,
+      "rewrite": {
+        "(.*) — Mozilla Firefox":  "  $1",
+        "(.*) — Brave":            "  $1",
+        "(.*) - fish":             "  $1",
+        "(.*) - bash":             "  $1",
+        "(.*) - nvim":             "  $1",
+        "(.*) - vim":              "  $1",
+        "Thunar":                  "  Files",
+        "": "  Desktop"
+      }
+    },
 
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{id}"
+    // ── Clock (with calendar tooltip) ───────────────────────
+    "clock": {
+      "format": "  {:%a %d %b    %I:%M %p}",
+      "interval": 60,
+      "tooltip-format": "<tt><small>{calendar}</small></tt>",
+      "calendar": {
+        "mode": "month",
+        "on-scroll": 1,
+        "format": {
+          "months":   "<span color='#fab387'><b>{}</b></span>",
+          "days":     "<span color='#cdd6f4'>{}</span>",
+          "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+          "today":    "<span color='#a6e3a1'><b><u>{}</u></b></span>"
+        }
+      }
+    }
   },
 
-  "clock": {
-    "format": "{:%a %d %b  %I:%M %p}",
-    "interval": 60,
-    "tooltip": false
-  },
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  BOTTOM BAR  —  stats · weather · controls              ║
+  // ╚══════════════════════════════════════════════════════════╝
+  {
+    "name": "bottombar",
+    "layer": "top",
+    "position": "bottom",
+    "height": 32,
+    "margin-bottom": 4,
+    "margin-left": 8,
+    "margin-right": 8,
 
-  "cpu": {
-    "format": "  {usage}%",
-    "interval": 5,
-    "tooltip": false
-  },
+    "modules-left":   ["cpu", "memory", "temperature", "custom/uptime"],
+    "modules-center": ["custom/weather"],
+    "modules-right":  ["backlight", "pulseaudio", "network", "bluetooth", "battery"],
 
-  "memory": {
-    "format": "  {percentage}%",
-    "interval": 15,
-    "tooltip": false
-  },
+    // ── CPU ─────────────────────────────────────────────────
+    "cpu": {
+      "format": "  {usage}%",
+      "interval": 5,
+      "tooltip": false,
+      // Change "kitty" to your terminal emulator
+      "on-click": "kitty --class=btop -e btop"
+    },
 
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "󰃠  {percent}%",
-    "tooltip": false
-  },
+    // ── Memory ──────────────────────────────────────────────
+    "memory": {
+      "format": "  {percentage}%",
+      "interval": 15,
+      "tooltip": false,
+      "on-click": "kitty --class=btop -e btop"
+    },
 
-  "bluetooth": {
-    "format": "",
-    "format-connected": " {num_connections}",
-    "format-disabled": "󰂲",
-    "tooltip": false
-  },
+    // ── Temperature ─────────────────────────────────────────
+    // Run: ls /sys/class/hwmon/hwmon*/temp*_input  to find your sensor
+    // Then update hwmon-path below, or remove it to use thermal-zone auto-detect
+    "temperature": {
+      "hwmon-path": [
+        "/sys/class/hwmon/hwmon0/temp1_input",
+        "/sys/class/hwmon/hwmon1/temp1_input",
+        "/sys/class/hwmon/hwmon2/temp1_input"
+      ],
+      "critical-threshold": 85,
+      "interval": 10,
+      "format": "  {temperatureC}°C",
+      "format-critical": "  {temperatureC}°C",
+      "tooltip": false
+    },
 
-  "battery": {
-  "format": "  {capacity}%",
-  "format-charging": "  {capacity}%",
-  "format-plugged": "  {capacity}%",
-  "format-full": "  FULL",
+    // ── Uptime ──────────────────────────────────────────────
+    "custom/uptime": {
+      "exec": "~/.config/waybar/scripts/uptime.sh",
+      "interval": 60,
+      "format": "{}",
+      "tooltip": false
+    },
 
-  "interval": 30,
+    // ── Weather ─────────────────────────────────────────────
+    "custom/weather": {
+      "exec": "~/.config/waybar/scripts/weather.sh",
+      "interval": 1800,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "xdg-open https://wttr.in"
+    },
 
-  "states": {
-    "warning": 30,
-    "critical": 15
-  },
+    // ── Brightness ──────────────────────────────────────────
+    "backlight": {
+      "device": "intel_backlight",
+      "format": "󰃠  {percent}%",
+      "scroll-step": 5,
+      "tooltip": false
+    },
 
-  "tooltip": false
-},
+    // ── Audio ────────────────────────────────────────────────
+    "pulseaudio": {
+      "format": "  {volume}%",
+      "format-muted": "󰝟  MUT",
+      "scroll-step": 5,
+      "tooltip": false,
+      "on-click": "pavucontrol"
+    },
 
-  "network": {
-    "format-wifi": "  {essid} {signalStrength}%",
-    "format-ethernet": "󰈀  ETH",
-    "format-disconnected": "  OFF",
-    "tooltip": false
-  },
+    // ── Network ─────────────────────────────────────────────
+    "network": {
+      "format-wifi":       "  {essid} {signalStrength}%",
+      "format-ethernet":   "󰈀  ETH",
+      "format-disconnected": "󰤭  OFF",
+      "tooltip": false,
+      // Change "kitty" to your terminal emulator
+      "on-click": "kitty --class=nmtui -e nmtui"
+    },
 
-  "pulseaudio": {
-  "format": "  {volume}%",
-  "format-muted": "  MUT",
-  "signal": 8,
-  "tooltip": false
+    // ── Bluetooth ────────────────────────────────────────────
+    "bluetooth": {
+      "format": "",
+      "format-connected": "  {num_connections}",
+      "format-disabled": "󰂲",
+      "format-off": "󰂲",
+      "tooltip": false,
+      "on-click": "blueman-manager"
+    },
+
+    // ── Battery ──────────────────────────────────────────────
+    "battery": {
+      "format": "  {capacity}%",
+      "format-charging": "  {capacity}%",
+      "format-plugged": "  {capacity}%",
+      "format-full": "  FULL",
+      "interval": 30,
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "tooltip": false
+    }
   }
-}
+]

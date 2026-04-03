@@ -1,127 +1,253 @@
 @import "mocha.css";
 
+/* ══════════════════════════════════════════════════════════════
+   AURA DARK  ·  Catppuccin Mocha
+   Aesthetic: flat dark panels · underline accents · no pill borders
+   ══════════════════════════════════════════════════════════════ */
+
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 9px;
-    font-weight: 600;
+    font-size: 10.5px;
+    font-weight: 500;
     min-height: 0;
+    border-radius: 0;
 }
 
-/* ===============================
-   Waybar container
-   =============================== */
+/* ── Bar containers ─────────────────────────────────────────── */
 window#waybar {
-    background: transparent;
+    background: rgba(11, 11, 18, 0.94);
     color: @text;
-    padding: 0;
 }
 
-/* ===============================
-   WORKSPACES — CYBER TABS
-   =============================== */
+/* Top bar: thin gradient-stop accent on bottom edge */
+window#topbar {
+    border-bottom: 1px solid alpha(@lavender, 0.22);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Bottom bar: thin accent on top edge */
+window#bottombar {
+    border-top: 1px solid alpha(@peach, 0.22);
+    box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOP BAR MODULES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Workspaces ─────────────────────────────────────────────── */
+#workspaces {
+    margin: 0 6px;
+}
+
 #workspaces button {
-    padding: 2px 12px;
-    margin: 3px 4px;
-
-    background: #000000;
-    border-radius: 999px;
-    border: 1px solid #00f7ff;
-
-    color: #00f7ff;
-    text-shadow: 0 0 6px #00f7ff;
-
+    padding: 2px 11px;
+    margin: 5px 2px;
+    min-width: 20px;
+    background: rgba(30, 30, 46, 0.7);
+    border-radius: 4px;
+    color: @overlay1;
+    /* underline track */
+    border-bottom: 2px solid transparent;
     transition:
-        background-color 120ms linear,
-        box-shadow 120ms linear,
-        opacity 120ms linear;
+        color 130ms ease,
+        background 130ms ease,
+        border-color 130ms ease;
 }
 
 #workspaces button:hover {
-   opacity:0.85;
+    background: rgba(49, 50, 68, 0.85);
+    color: @subtext1;
+    border-bottom-color: alpha(@lavender, 0.5);
 }
 
-/* Active workspace — dual tone */
+/* Active workspace — filled accent */
 #workspaces button.active {
-    color: @teal;
-    font-weight: 600;
-    padding: 0px 16px;
-
-    background:
-        linear-gradient(@crust, @crust) padding-box,
-        linear-gradient(180deg, #CFFF04, #AD0AFD) border-box;
-
-    border: 1px solid transparent;
+    background: alpha(@blue, 0.18);
+    color: @blue;
+    border-bottom: 2px solid @blue;
+    font-weight: 700;
+    padding: 2px 14px;
 }
 
+/* Urgent workspace */
+#workspaces button.urgent {
+    background: alpha(@red, 0.15);
+    color: @red;
+    border-bottom: 2px solid @red;
+}
 
-/* ===============================
-   Center clock (standalone pill)
-   =============================== */
+/* ── Active window title ────────────────────────────────────── */
+#window {
+    padding: 0 14px;
+    color: @subtext0;
+    font-style: italic;
+    font-weight: 400;
+}
+
+#window.empty {
+    color: @overlay0;
+}
+
+/* ── Clock ──────────────────────────────────────────────────── */
 #clock {
-    margin: 3px 6px;
-    padding: 3px 14px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid @peach;
-
-    color: @peach;
+    padding: 0 18px;
+    margin: 4px 6px;
+    background: rgba(24, 24, 37, 0.88);
+    border-radius: 4px;
+    border-bottom: 2px solid @rosewater;
+    color: @rosewater;
     font-weight: 600;
 }
 
-
-/* ===============================
-   Right-side pills (outlined)
-   =============================== */
+/* ══════════════════════════════════════════════════════════════
+   BOTTOM BAR — shared module base
+   ══════════════════════════════════════════════════════════════ */
 #cpu,
 #memory,
+#temperature,
+#custom-uptime,
+#custom-weather,
 #backlight,
-#battery,
+#pulseaudio,
 #network,
 #bluetooth,
-#pulseaudio {
-    margin: 3px 4px;
-    padding: 5px 10px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid;
+#battery {
+    padding: 0 10px;
+    margin: 5px 2px;
+    background: rgba(24, 24, 37, 0.88);
+    border-radius: 4px;
+    /* Default underline — overridden per-module */
+    border-bottom: 2px solid transparent;
+    transition: opacity 120ms ease;
 }
 
-/* ===============================
-   Accent mapping (Catppuccin)
-   =============================== */
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover {
+    opacity: 0.82;
+}
+
+/* ── CPU ────────────────────────────────────────────────────── */
 #cpu {
     color: @lavender;
-    border-color: @lavender;
+    border-bottom-color: @lavender;
 }
 
+/* ── Memory ─────────────────────────────────────────────────── */
 #memory {
     color: @blue;
-    border-color: @blue;
+    border-bottom-color: @blue;
 }
 
-#bluetooth {
+/* ── Temperature ────────────────────────────────────────────── */
+#temperature {
+    color: @peach;
+    border-bottom-color: @peach;
+}
+
+#temperature.critical {
+    color: @red;
+    border-bottom-color: @red;
+    animation: blink-warning 1s steps(1) infinite;
+}
+
+/* ── Uptime ─────────────────────────────────────────────────── */
+#custom-uptime {
+    color: @overlay2;
+    border-bottom-color: @surface2;
+}
+
+/* ── Weather (center — wider badge) ────────────────────────── */
+#custom-weather {
     color: @sky;
-    border-color: @sky;
+    border-bottom-color: @sky;
+    padding: 0 22px;
+    font-weight: 600;
 }
 
+/* ── Backlight ──────────────────────────────────────────────── */
 #backlight {
     color: @yellow;
-    border-color: @yellow;
+    border-bottom-color: @yellow;
 }
 
-#battery {
-    color: @green;
-    border-color: @green;
-}
-
-#network {
-    color: @teal;
-    border-color: @teal;
-}
-
+/* ── Audio ──────────────────────────────────────────────────── */
 #pulseaudio {
     color: @mauve;
-    border-color: @mauve;
+    border-bottom-color: @mauve;
+}
+
+#pulseaudio.muted {
+    color: @overlay1;
+    border-bottom-color: @surface1;
+}
+
+/* ── Network ────────────────────────────────────────────────── */
+#network {
+    color: @teal;
+    border-bottom-color: @teal;
+}
+
+#network.disconnected {
+    color: @red;
+    border-bottom-color: @red;
+}
+
+/* ── Bluetooth ──────────────────────────────────────────────── */
+#bluetooth {
+    color: @sapphire;
+    border-bottom-color: @sapphire;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @overlay1;
+    border-bottom-color: @surface1;
+}
+
+/* ── Battery ────────────────────────────────────────────────── */
+#battery {
+    color: @green;
+    border-bottom-color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @teal;
+    border-bottom-color: @teal;
+}
+
+#battery.warning:not(.charging) {
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    border-bottom-color: @red;
+    animation: blink-warning 1s steps(1) infinite;
+}
+
+/* ── Tooltip (clock calendar etc.) ─────────────────────────── */
+tooltip {
+    background: @crust;
+    border: 1px solid alpha(@lavender, 0.3);
+    border-radius: 6px;
+    color: @text;
+}
+
+tooltip label {
+    color: @text;
+}
+
+/* ── Blink animation (critical states) ─────────────────────── */
+@keyframes blink-warning {
+    0%   { opacity: 1.0; }
+    50%  { opacity: 0.35; }
+    100% { opacity: 1.0; }
 }
