@@ -15,18 +15,14 @@
     "modules-center": ["hyprland/window"],
     "modules-right":  ["clock"],
 
-    // ── Workspaces ──────────────────────────────────────────
     "hyprland/workspaces": {
       "disable-scroll": true,
       "all-outputs": true,
       "format": "{id}",
       "on-click": "activate",
-      "persistent-workspaces": {
-        "*": [1, 2, 3, 4, 5]
-      }
+      "persistent-workspaces": { "*": [1, 2, 3, 4, 5] }
     },
 
-    // ── Active window title ─────────────────────────────────
     "hyprland/window": {
       "format": "{}",
       "max-length": 64,
@@ -43,9 +39,8 @@
       }
     },
 
-    // ── Clock (with calendar tooltip) ───────────────────────
     "clock": {
-      "format": "  {:%a %d %b    %I:%M %p}",
+      "format": "󰅐  {:%a %d %b    %I:%M %p}",
       "interval": 60,
       "tooltip-format": "<tt><small>{calendar}</small></tt>",
       "calendar": {
@@ -77,26 +72,21 @@
     "modules-center": ["custom/weather"],
     "modules-right":  ["backlight", "pulseaudio", "network", "bluetooth", "battery"],
 
-    // ── CPU ─────────────────────────────────────────────────
     "cpu": {
-      "format": "  {usage}%",
+      "format": "󰍛  {usage}%",
       "interval": 5,
       "tooltip": false,
-      // Change "kitty" to your terminal emulator
       "on-click": "kitty --class=btop -e btop"
     },
 
-    // ── Memory ──────────────────────────────────────────────
     "memory": {
-      "format": "  {percentage}%",
+      "format": "󱂔  {percentage}%",
       "interval": 15,
       "tooltip": false,
       "on-click": "kitty --class=btop -e btop"
     },
 
-    // ── Temperature ─────────────────────────────────────────
     // Run: ls /sys/class/hwmon/hwmon*/temp*_input  to find your sensor
-    // Then update hwmon-path below, or remove it to use thermal-zone auto-detect
     "temperature": {
       "hwmon-path": [
         "/sys/class/hwmon/hwmon0/temp1_input",
@@ -105,12 +95,11 @@
       ],
       "critical-threshold": 85,
       "interval": 10,
-      "format": "  {temperatureC}°C",
-      "format-critical": "  {temperatureC}°C",
+      "format": "󰔏  {temperatureC}°C",
+      "format-critical": "󰔅  {temperatureC}°C",
       "tooltip": false
     },
 
-    // ── Uptime ──────────────────────────────────────────────
     "custom/uptime": {
       "exec": "~/.config/waybar/scripts/uptime.sh",
       "interval": 60,
@@ -118,7 +107,6 @@
       "tooltip": false
     },
 
-    // ── Weather ─────────────────────────────────────────────
     "custom/weather": {
       "exec": "~/.config/waybar/scripts/weather.sh",
       "interval": 1800,
@@ -127,7 +115,6 @@
       "on-click": "xdg-open https://wttr.in"
     },
 
-    // ── Brightness ──────────────────────────────────────────
     "backlight": {
       "device": "intel_backlight",
       "format": "󰃠  {percent}%",
@@ -135,41 +122,36 @@
       "tooltip": false
     },
 
-    // ── Audio ────────────────────────────────────────────────
     "pulseaudio": {
-      "format": "  {volume}%",
+      "format": "󰕾  {volume}%",
       "format-muted": "󰝟  MUT",
       "scroll-step": 5,
       "tooltip": false,
       "on-click": "pavucontrol"
     },
 
-    // ── Network ─────────────────────────────────────────────
     "network": {
-      "format-wifi":       "  {essid} {signalStrength}%",
-      "format-ethernet":   "󰈀  ETH",
+      "format-wifi":        "󰤨  {essid} {signalStrength}%",
+      "format-ethernet":    "󰈀  ETH",
       "format-disconnected": "󰤭  OFF",
       "tooltip": false,
-      // Change "kitty" to your terminal emulator
       "on-click": "kitty --class=nmtui -e nmtui"
     },
 
-    // ── Bluetooth ────────────────────────────────────────────
     "bluetooth": {
-      "format": "",
-      "format-connected": "  {num_connections}",
+      "format": "󰂯",
+      "format-connected": "󰂯  {num_connections}",
       "format-disabled": "󰂲",
       "format-off": "󰂲",
       "tooltip": false,
       "on-click": "blueman-manager"
     },
 
-    // ── Battery ──────────────────────────────────────────────
     "battery": {
-      "format": "  {capacity}%",
-      "format-charging": "  {capacity}%",
-      "format-plugged": "  {capacity}%",
-      "format-full": "  FULL",
+      "format": "󰁹  {capacity}%",
+      "format-charging": "󰂄  {capacity}%",
+      "format-plugged": "󰚥  {capacity}%",
+      "format-full": "󰚥  FULL",
       "interval": 30,
       "states": {
         "warning": 30,
