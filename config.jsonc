@@ -1,0 +1,90 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 28,
+
+  "modules-left": [
+    "clock",
+    "cpu",
+    "memory",
+    "backlight"
+  ],
+
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+
+  "modules-right": [
+    "bluetooth",
+    "pulseaudio",
+    "network",
+    "battery"
+  ],
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{id}"
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %I:%M %p}",
+    "interval": 60,
+    "tooltip": false
+  },
+
+  "cpu": {
+    "format": "  {usage}%",
+    "interval": 5,
+    "tooltip": false
+  },
+
+  "memory": {
+    "format": "  {percentage}%",
+    "interval": 15,
+    "tooltip": false
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "󰃠  {percent}%",
+    "tooltip": false
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections}",
+    "format-disabled": "󰂲",
+    "tooltip": false
+  },
+
+  "battery": {
+  "format": "  {capacity}%",
+  "format-charging": "  {capacity}%",
+  "format-plugged": "  {capacity}%",
+  "format-full": "  FULL",
+
+  "interval": 30,
+
+  "states": {
+    "warning": 30,
+    "critical": 15
+  },
+
+  "tooltip": false
+},
+
+  "network": {
+    "format-wifi": "  {essid} {signalStrength}%",
+    "format-ethernet": "󰈀  ETH",
+    "format-disconnected": "  OFF",
+    "tooltip": false
+  },
+
+  "pulseaudio": {
+  "format": "  {volume}%",
+  "format-muted": "  MUT",
+  "signal": 8,
+  "tooltip": false
+  }
+}
