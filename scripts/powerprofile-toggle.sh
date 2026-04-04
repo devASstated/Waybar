@@ -1,12 +1,12 @@
 #!/bin/bash
-# powerprofile-toggle.sh — cycle performance → balanced → power-saver
-# Requires: power-profiles-daemon
+# Toggle order: power-saver → balanced → performance → power-saver …
+# (you escalate explicitly; it defaults back to save on wrap)
 
 current=$(powerprofilesctl get 2>/dev/null)
 
 case "$current" in
-    performance)  powerprofilesctl set balanced    ;;
-    balanced)     powerprofilesctl set power-saver ;;
-    power-saver)  powerprofilesctl set performance ;;
-    *)            powerprofilesctl set balanced    ;;
+    power-saver)  powerprofilesctl set balanced    ;;
+    balanced)     powerprofilesctl set performance ;;
+    performance)  powerprofilesctl set power-saver ;;
+    *)            powerprofilesctl set power-saver ;;
 esac

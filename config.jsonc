@@ -1,5 +1,4 @@
-// Waybar config — two bars (topbar + bottombar)
-// Aura Dark theme  |  generated config
+// Waybar config — Aura Dark
 
 [
   {
@@ -11,43 +10,36 @@
     "margin-left": 8,
     "margin-right": 8,
     "modules-left": [
-      "hyprland/window"
+      "custom/weather"
     ],
     "modules-center": [
       "hyprland/workspaces"
     ],
     "modules-right": [
+      "custom/hypridle",
       "clock"
     ],
-    "hyprland/window": {
+    "custom/weather": {
+      "exec": "~/.config/waybar/scripts/weather.sh",
+      "interval": 1800,
       "format": "{}",
-      "max-length": 52,
-      "separate-outputs": true,
-      "rewrite": {
-        "(.*) — Mozilla Firefox": "  $1",
-        "(.*) — Brave": "  $1",
-        "(.*) - fish": "  $1",
-        "(.*) - bash": "  $1",
-        "(.*) - nvim": "  $1",
-        "(.*) - vim": "  $1",
-        "Thunar": "  Files",
-        "": "  Desktop"
-      }
+      "tooltip": false,
+      "on-click": "xdg-open https://wttr.in"
     },
     "hyprland/workspaces": {
       "disable-scroll": true,
       "all-outputs": true,
       "format": "{id}",
-      "on-click": "activate",
-      "persistent-workspaces": {
-        "*": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      }
+      "on-click": "activate"
+    },
+    "custom/hypridle": {
+      "exec": "~/.config/waybar/scripts/hypridle.sh status",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/hypridle.sh toggle && pkill -SIGRTMIN+9 waybar",
+      "signal": 9
     },
     "clock": {
       "format": "󰅐  {:%a %d %b    %I:%M %p}",
@@ -82,14 +74,12 @@
       "custom/uptime",
       "custom/powerprofile"
     ],
-    "modules-center": [
-      "custom/weather"
-    ],
+    "modules-center": [],
     "modules-right": [
-      "backlight",
-      "pulseaudio",
-      "network",
       "bluetooth",
+      "pulseaudio",
+      "backlight",
+      "network",
       "battery"
     ],
     "cpu": {
@@ -99,7 +89,7 @@
       "on-click": "kitty --class=btop -e btop"
     },
     "memory": {
-      "format": "󱂔  {percentage}%",
+      "format": "󰺫  {percentage}%",
       "interval": 15,
       "tooltip": false,
       "on-click": "kitty --class=btop -e btop"
@@ -131,16 +121,18 @@
       "on-click": "~/.config/waybar/scripts/powerprofile-toggle.sh && pkill -SIGRTMIN+8 waybar",
       "signal": 8
     },
-    "custom/weather": {
-      "exec": "~/.config/waybar/scripts/weather.sh",
-      "interval": 1800,
-      "format": "{}",
+    "bluetooth": {
+      "format": "󰂯",
+      "format-connected": "󰂯  {num_connections}",
+      "format-disabled": "󰂲",
+      "format-off": "󰂲",
       "tooltip": false,
-      "on-click": "xdg-open https://wttr.in"
+      "on-click": "~/.config/waybar/scripts/bt-toggle.sh",
+      "on-click-right": "blueman-manager"
     },
     "backlight": {
       "device": "intel_backlight",
-      "format": "󰃠  {percent}%",
+      "format": "󰃟  {percent}%",
       "scroll-step": 5,
       "tooltip": false
     },
@@ -149,22 +141,18 @@
       "format-muted": "󰝟  MUT",
       "scroll-step": 5,
       "tooltip": false,
-      "on-click": "pavucontrol"
+      "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "on-click-right": "pavucontrol"
     },
     "network": {
       "format-wifi": "󰤨  {essid} {signalStrength}%",
       "format-ethernet": "󰈀  ETH",
       "format-disconnected": "󰤭  OFF",
+      "format-disabled": "󰤭  OFF",
+      "format-linked": "󰤭  LINK",
       "tooltip": false,
-      "on-click": "kitty --class=nmtui -e nmtui"
-    },
-    "bluetooth": {
-      "format": "󰂯",
-      "format-connected": "󰂯  {num_connections}",
-      "format-disabled": "󰂲",
-      "format-off": "󰂲",
-      "tooltip": false,
-      "on-click": "blueman-manager"
+      "on-click": "~/.config/waybar/scripts/wifi-toggle.sh",
+      "on-click-right": "kitty --class=nmtui -e nmtui"
     },
     "battery": {
       "format": "󰁹  {capacity}%",
