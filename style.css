@@ -1,127 +1,227 @@
-@import "mocha.css";
+/* ══════════════════════════════════════════════════════════════
+   TOKYO GRID  —  Tokyo Night palette
+   Circuit-trace left borders · sharp geometry · two bars
+   ══════════════════════════════════════════════════════════════ */
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 9px;
-    font-weight: 600;
+    font-size: 10.5px;
+    font-weight: 500;
     min-height: 0;
+    border-radius: 0;
 }
 
-/* ===============================
-   Waybar container
-   =============================== */
+/* ── Bar containers ─────────────────────────────────────────── */
 window#waybar {
-    background: transparent;
-    color: @text;
-    padding: 0;
+    color: #c0caf5;
 }
 
-/* ===============================
-   WORKSPACES — CYBER TABS
-   =============================== */
+window#waybar.top {
+    background-color: #16161e;
+    border-bottom: 1px solid #1a1b26;
+}
+
+window#waybar.bottom {
+    background-color: #13131a;
+    border-top: 1px solid #1a1b26;
+}
+
+/* ── Shared module base ──────────────────────────────────────── */
+#cpu, #memory, #temperature,
+#custom-powerprofile, #custom-hypridle,
+#custom-weather, #custom-uptime,
+#bluetooth, #backlight, #pulseaudio,
+#network, #battery, #clock {
+    padding: 0 13px 0 10px;
+    margin: 0;
+    border-radius: 0;
+    border-left: 3px solid transparent;
+    border-right: 1px solid #1a1b26;
+    border-top: none;
+    border-bottom: none;
+    transition: background 120ms ease;
+}
+
+#cpu:hover, #memory:hover, #custom-powerprofile:hover,
+#pulseaudio:hover, #network:hover, #bluetooth:hover,
+#battery:hover, #custom-hypridle:hover, #custom-weather:hover {
+    background-color: rgba(255,255,255,0.03);
+}
+
+/* ── Workspaces ─────────────────────────────────────────────── */
+#workspaces { margin: 0; }
+
 #workspaces button {
-    padding: 2px 12px;
-    margin: 3px 4px;
-
-    background: #000000;
-    border-radius: 999px;
-    border: 1px solid #00f7ff;
-
-    color: #00f7ff;
-    text-shadow: 0 0 6px #00f7ff;
-
-    transition:
-        background-color 120ms linear,
-        box-shadow 120ms linear,
-        opacity 120ms linear;
+    font-size: 10.5px;
+    padding: 0 9px;
+    margin: 5px 3px;
+    border-radius: 2px;
+    background-color: transparent;
+    border: 1px solid #2a2e40;
+    color: #565f89;
+    font-weight: 500;
+    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
 }
 
 #workspaces button:hover {
-   opacity:0.85;
+    background-color: rgba(122,162,247,0.08);
+    color: #a9b1d6;
+    border-color: #3b3f51;
 }
 
-/* Active workspace — dual tone */
 #workspaces button.active {
-    color: @teal;
-    font-weight: 600;
-    padding: 0px 16px;
-
-    background:
-        linear-gradient(@crust, @crust) padding-box,
-        linear-gradient(180deg, #CFFF04, #AD0AFD) border-box;
-
-    border: 1px solid transparent;
+    background-color: #7aa2f7;
+    color: #16161e;
+    border-color: #7aa2f7;
+    font-weight: 700;
+    padding: 0 12px;
 }
 
-
-/* ===============================
-   Center clock (standalone pill)
-   =============================== */
-#clock {
-    margin: 3px 6px;
-    padding: 3px 14px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid @peach;
-
-    color: @peach;
-    font-weight: 600;
+#workspaces button.urgent {
+    background-color: #f7768e;
+    color: #16161e;
+    border-color: #f7768e;
+    font-weight: 700;
 }
 
+/* ── Top bar modules ─────────────────────────────────────────── */
 
-/* ===============================
-   Right-side pills (outlined)
-   =============================== */
-#cpu,
-#memory,
-#backlight,
-#battery,
-#network,
-#bluetooth,
-#pulseaudio {
-    margin: 3px 4px;
-    padding: 5px 10px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid;
-}
-
-/* ===============================
-   Accent mapping (Catppuccin)
-   =============================== */
 #cpu {
-    color: @lavender;
-    border-color: @lavender;
+    color: #7aa2f7;
+    border-left-color: #7aa2f7;
 }
 
 #memory {
-    color: @blue;
-    border-color: @blue;
+    color: #7dcfff;
+    border-left-color: #7dcfff;
+}
+
+#temperature {
+    color: #e0af68;
+    border-left-color: #e0af68;
+}
+
+#temperature.critical {
+    color: #f7768e;
+    border-left-color: #f7768e;
+}
+
+#custom-powerprofile {
+    font-weight: 600;
+    border-left-color: #bb9af7;
+    color: #bb9af7;
+}
+
+#custom-powerprofile.performance { color: #f7768e; border-left-color: #f7768e; }
+#custom-powerprofile.balanced    { color: #e0af68; border-left-color: #e0af68; }
+#custom-powerprofile.power-saver { color: #9ece6a; border-left-color: #9ece6a; }
+
+#custom-hypridle {
+    border-left-color: #565f89;
+    color: #565f89;
+}
+
+#custom-hypridle.active {
+    color: #9ece6a;
+    border-left-color: #9ece6a;
+}
+
+#custom-hypridle.inhibited {
+    color: #e0af68;
+    border-left-color: #e0af68;
+}
+
+#clock {
+    color: #7dcfff;
+    border-left-color: #7dcfff;
+    border-right: none;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding-right: 16px;
+}
+
+/* ── Bottom bar modules ──────────────────────────────────────── */
+
+#custom-weather {
+    color: #7dcfff;
+    border-left-color: #7dcfff;
+    font-weight: 600;
+}
+
+#custom-uptime {
+    color: #565f89;
+    border-left-color: #3b3f51;
 }
 
 #bluetooth {
-    color: @sky;
-    border-color: @sky;
+    color: #bb9af7;
+    border-left-color: #bb9af7;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #3b3f51;
+    border-left-color: #2a2e40;
 }
 
 #backlight {
-    color: @yellow;
-    border-color: @yellow;
-}
-
-#battery {
-    color: @green;
-    border-color: @green;
-}
-
-#network {
-    color: @teal;
-    border-color: @teal;
+    color: #e0af68;
+    border-left-color: #e0af68;
 }
 
 #pulseaudio {
-    color: @mauve;
-    border-color: @mauve;
+    color: #bb9af7;
+    border-left-color: #bb9af7;
+}
+
+#pulseaudio.muted {
+    color: #3b3f51;
+    border-left-color: #2a2e40;
+}
+
+#network {
+    color: #9ece6a;
+    border-left-color: #9ece6a;
+}
+
+#network.disconnected {
+    color: #3b3f51;
+    border-left-color: #2a2e40;
+}
+
+#battery {
+    color: #9ece6a;
+    border-left-color: #9ece6a;
+    border-right: none;
+    padding-right: 16px;
+}
+
+#battery.charging, #battery.plugged {
+    color: #7dcfff;
+    border-left-color: #7dcfff;
+}
+
+#battery.warning:not(.charging) {
+    color: #e0af68;
+    border-left-color: #e0af68;
+}
+
+#battery.critical:not(.charging) {
+    color: #f7768e;
+    border-left-color: #f7768e;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+tooltip {
+    background-color: #1a1b26;
+    border: 1px solid #3b3f51;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+tooltip label {
+    color: #c0caf5;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    padding: 2px 4px;
 }
