@@ -1,127 +1,154 @@
-@import "mocha.css";
+/* ══════════════════════════════════════════════════════════════
+   SYNTHWAVE  —  Dracula palette
+   Hot pink · Ice cyan · Single bar · Pink accent rule
+   ══════════════════════════════════════════════════════════════ */
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 9px;
-    font-weight: 600;
+    font-size: 10.5px;
+    font-weight: 500;
     min-height: 0;
+    border-radius: 0;
 }
 
-/* ===============================
-   Waybar container
-   =============================== */
-window#waybar {
-    background: transparent;
-    color: @text;
-    padding: 0;
+window#waybar { background-color: transparent; color: #f8f8f2; }
+
+window#waybar.top {
+    background-color: #0d0821;
+    border-bottom: 2px solid #ff79c6;
 }
 
-/* ===============================
-   WORKSPACES — CYBER TABS
-   =============================== */
+#cpu, #memory, #temperature,
+#custom-powerprofile, #custom-uptime,
+#custom-weather, #custom-hypridle,
+#backlight, #pulseaudio, #custom-network,
+#bluetooth, #battery, #clock {
+    padding: 0 12px;
+    margin: 0;
+    background-color: transparent;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid rgba(98,114,164,0.25);
+    color: #f8f8f2;
+    transition: background-color 120ms ease;
+}
+
+#custom-hypridle {
+    border-left: 1px solid rgba(98,114,164,0.25);
+    border-right: 1px solid rgba(98,114,164,0.25);
+}
+
+#battery { border-right: none; padding-right: 16px; }
+
+#workspaces {
+    border-right: 1px solid rgba(98,114,164,0.25);
+    margin: 0;
+    padding: 0 4px;
+}
+
+#cpu:hover, #memory:hover, #custom-powerprofile:hover,
+#custom-hypridle:hover, #custom-weather:hover,
+#pulseaudio:hover, #custom-network:hover,
+#bluetooth:hover, #battery:hover {
+    background-color: rgba(255,121,198,0.06);
+}
+
 #workspaces button {
-    padding: 2px 12px;
-    margin: 3px 4px;
-
-    background: #000000;
-    border-radius: 999px;
-    border: 1px solid #00f7ff;
-
-    color: #00f7ff;
-    text-shadow: 0 0 6px #00f7ff;
-
-    transition:
-        background-color 120ms linear,
-        box-shadow 120ms linear,
-        opacity 120ms linear;
+    padding: 3px 11px;
+    margin: 5px 2px;
+    background-color: transparent;
+    border-radius: 3px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #6272a4;
+    font-weight: 400;
+    transition: color 130ms ease, border-color 130ms ease, background-color 130ms ease;
 }
 
 #workspaces button:hover {
-   opacity:0.85;
+    color: #f8f8f2;
+    background-color: rgba(255,121,198,0.07);
 }
 
-/* Active workspace — dual tone */
 #workspaces button.active {
-    color: @teal;
-    font-weight: 600;
-    padding: 0px 16px;
-
-    background:
-        linear-gradient(@crust, @crust) padding-box,
-        linear-gradient(180deg, #CFFF04, #AD0AFD) border-box;
-
-    border: 1px solid transparent;
+    color: #ff79c6;
+    font-weight: 700;
+    background-color: rgba(128,255,234,0.12);
+    border-bottom: 2px solid #80ffea;
+    border-radius: 3px;
 }
 
+#workspaces button.urgent {
+    color: #ff5555;
+    border-bottom: 2px solid #ff5555;
+    background-color: rgba(255,85,85,0.10);
+}
 
-/* ===============================
-   Center clock (standalone pill)
-   =============================== */
+#cpu          { color: #bd93f9; }
+#memory       { color: #80ffea; }
+#temperature  { color: #ffb86c; }
+#temperature.critical { color: #ff5555; }
+
+#custom-powerprofile { color: #6272a4; font-weight: 600; }
+#custom-powerprofile.performance { color: #ff5555; }
+#custom-powerprofile.balanced    { color: #80ffea; }
+#custom-powerprofile.power-saver { color: #50fa7b; }
+
+#custom-uptime { color: #44475a; border-right: none; padding-right: 0; }
+
+#custom-weather {
+    color: #8be9fd;
+    border-right: none;
+    padding-right: 6px;
+    font-weight: 600;
+}
+
 #clock {
-    margin: 3px 6px;
-    padding: 3px 14px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid @peach;
-
-    color: @peach;
-    font-weight: 600;
+    color: #ff79c6;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-right: none;
+    border-left: none;
+    padding: 0 8px;
 }
 
+#custom-hypridle.active    { color: #50fa7b; }
+#custom-hypridle.inhibited { color: #ffb86c; }
 
-/* ===============================
-   Right-side pills (outlined)
-   =============================== */
-#cpu,
-#memory,
-#backlight,
-#battery,
-#network,
-#bluetooth,
-#pulseaudio {
-    margin: 3px 4px;
-    padding: 5px 10px;
+#backlight { color: #f1fa8c; }
 
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid;
+#pulseaudio       { color: #bd93f9; }
+#pulseaudio.muted { color: #44475a; }
+
+#custom-network             { color: #8be9fd; }
+#custom-network.disconnected { color: #44475a; }
+
+#bluetooth          { color: #bd93f9; }
+#bluetooth.disabled,
+#bluetooth.off      { color: #44475a; }
+
+#battery                         { color: #50fa7b; }
+#battery.charging, #battery.plugged { color: #80ffea; }
+#battery.warning:not(.charging)  { color: #ffb86c; }
+#battery.critical:not(.charging) { color: #ff5555; }
+
+tooltip {
+    background-color: #21222c;
+    border: 1px solid #44475a;
+    border-radius: 6px;
+    padding: 8px 12px;
 }
 
-/* ===============================
-   Accent mapping (Catppuccin)
-   =============================== */
-#cpu {
-    color: @lavender;
-    border-color: @lavender;
+tooltip label {
+    color: #f8f8f2;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    padding: 2px 4px;
 }
 
-#memory {
-    color: @blue;
-    border-color: @blue;
-}
-
-#bluetooth {
-    color: @sky;
-    border-color: @sky;
-}
-
-#backlight {
-    color: @yellow;
-    border-color: @yellow;
-}
-
-#battery {
-    color: @green;
-    border-color: @green;
-}
-
-#network {
-    color: @teal;
-    border-color: @teal;
-}
-
-#pulseaudio {
-    color: @mauve;
-    border-color: @mauve;
-}
+/* custom/network states */
+#custom-network.wifi        { color: #8be9fd; }
+#custom-network.ethernet    { color: #80ffea; }
+#custom-network.disabled,
+#custom-network.disconnected { color: #44475a; }

@@ -1,90 +1,158 @@
-{
-  "layer": "top",
-  "position": "bottom",
-  "height": 28,
+// Synthwave — waybar config
 
-  "modules-left": [
-    "clock",
-    "cpu",
-    "memory",
-    "backlight"
-  ],
-
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
-
-  "modules-right": [
-    "bluetooth",
-    "pulseaudio",
-    "network",
-    "battery"
-  ],
-
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{id}"
-  },
-
-  "clock": {
-    "format": "{:%a %d %b  %I:%M %p}",
-    "interval": 60,
-    "tooltip": false
-  },
-
-  "cpu": {
-    "format": "  {usage}%",
-    "interval": 5,
-    "tooltip": false
-  },
-
-  "memory": {
-    "format": "  {percentage}%",
-    "interval": 15,
-    "tooltip": false
-  },
-
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "󰃠  {percent}%",
-    "tooltip": false
-  },
-
-  "bluetooth": {
-    "format": "",
-    "format-connected": " {num_connections}",
-    "format-disabled": "󰂲",
-    "tooltip": false
-  },
-
-  "battery": {
-  "format": "  {capacity}%",
-  "format-charging": "  {capacity}%",
-  "format-plugged": "  {capacity}%",
-  "format-full": "  FULL",
-
-  "interval": 30,
-
-  "states": {
-    "warning": 30,
-    "critical": 15
-  },
-
-  "tooltip": false
-},
-
-  "network": {
-    "format-wifi": "  {essid} {signalStrength}%",
-    "format-ethernet": "󰈀  ETH",
-    "format-disconnected": "  OFF",
-    "tooltip": false
-  },
-
-  "pulseaudio": {
-  "format": "  {volume}%",
-  "format-muted": "  MUT",
-  "signal": 8,
-  "tooltip": false
+[
+  {
+    "name": "synthwave",
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "modules-left": [
+      "hyprland/workspaces",
+      "cpu",
+      "memory",
+      "temperature",
+      "custom/powerprofile",
+      "custom/uptime"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "custom/weather",
+      "custom/hypridle",
+      "backlight",
+      "pulseaudio",
+      "custom/network",
+      "bluetooth",
+      "battery"
+    ],
+    "hyprland/workspaces": {
+      "disable-scroll": true,
+      "all-outputs": true,
+      "format": "{id}",
+      "on-click": "activate"
+    },
+    "cpu": {
+      "format": "󰍛 {usage}%",
+      "interval": 5,
+      "tooltip": false,
+      "on-click": "kitty --class=btop -e btop"
+    },
+    "memory": {
+      "format": "󰺫 {percentage}%",
+      "interval": 15,
+      "tooltip": false,
+      "on-click": "kitty --class=btop -e btop"
+    },
+    "temperature": {
+      "hwmon-path": [
+        "/sys/class/hwmon/hwmon0/temp1_input",
+        "/sys/class/hwmon/hwmon1/temp1_input",
+        "/sys/class/hwmon/hwmon2/temp1_input"
+      ],
+      "critical-threshold": 85,
+      "interval": 10,
+      "format": "󰔏 {temperatureC}°C",
+      "format-critical": "󰔅 {temperatureC}°C",
+      "tooltip": false
+    },
+    "custom/powerprofile": {
+      "exec": "~/.config/waybar/scripts/powerprofile.sh",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/powerprofile-toggle.sh && pkill -SIGRTMIN+8 waybar",
+      "signal": 8
+    },
+    "custom/uptime": {
+      "exec": "~/.config/waybar/scripts/uptime.sh",
+      "interval": 60,
+      "format": "{}",
+      "tooltip": false
+    },
+    "custom/weather": {
+      "exec": "~/.config/waybar/scripts/weather.sh",
+      "interval": 1800,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "xdg-open https://wttr.in"
+    },
+    "clock": {
+      "format": "{:%I:%M %p}",
+      "interval": 60,
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "on-click": "bash ~/.config/waybar/scripts/calendar-popup.sh",
+      "calendar": {
+        "mode": "month",
+        "on-scroll": 1,
+        "weeks-pos": "left",
+        "format": {
+          "months": "<span color='#ffb86c'><b>{}</b></span>",
+          "days": "<span color='#f8f8f2'>{}</span>",
+          "weeks": "<span color='#44475a'>W{}</span>",
+          "weekdays": "<span color='#ff79c6'><b>{}</b></span>",
+          "today": "<span color='#80ffea'><b><u>{}</u></b></span>"
+        }
+      }
+    },
+    "custom/hypridle": {
+      "exec": "~/.config/waybar/scripts/hypridle.sh status",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/hypridle.sh toggle && pkill -SIGRTMIN+9 waybar",
+      "signal": 9
+    },
+    "backlight": {
+      "device": "intel_backlight",
+      "format": "󰃟 {percent}%",
+      "scroll-step": 5,
+      "tooltip": false
+    },
+    "pulseaudio": {
+      "format": "󰕾 {volume}%",
+      "format-muted": "󰝟 MUT",
+      "scroll-step": 5,
+      "tooltip": false,
+      "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "on-click-right": "pavucontrol"
+    },
+    "bluetooth": {
+      "format": "󰂯",
+      "format-connected": "󰂯 {num_connections}",
+      "format-disabled": "󰂲",
+      "format-off": "󰂲",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/bt-toggle.sh",
+      "on-click-right": "blueman-manager"
+    },
+    "battery": {
+      "format": "󰁹 {capacity}%",
+      "format-charging": "󰂄 {capacity}%",
+      "format-plugged": "󰚥 {capacity}%",
+      "format-full": "󰚥 FULL",
+      "interval": 30,
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "tooltip": false
+    },
+    "custom/network": {
+      "exec": "~/.config/waybar/scripts/network-status.sh",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/wifi-toggle.sh && sleep 1 && pkill -SIGRTMIN+10 waybar",
+      "on-click-right": "kitty --class=nmtui -e nmtui",
+      "signal": 10
+    }
   }
-}
+]
