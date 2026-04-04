@@ -251,3 +251,54 @@ tooltip label {
     50%  { opacity: 0.35; }
     100% { opacity: 1.0; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   POWER PROFILE — three states, each its own color
+   ══════════════════════════════════════════════════════════════ */
+
+#custom-powerprofile {
+    padding: 0 10px;
+    margin: 5px 2px;
+    background: rgba(24, 24, 37, 0.88);
+    border-radius: 4px;
+    border-bottom: 2px solid @overlay1;
+    color: @overlay2;
+    font-weight: 600;
+    transition: opacity 120ms ease;
+}
+
+/* performance — red/hot */
+#custom-powerprofile.performance {
+    color: @red;
+    border-bottom-color: @red;
+}
+
+/* balanced — yellow */
+#custom-powerprofile.balanced {
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+/* power-saver — green/eco */
+#custom-powerprofile.power-saver {
+    color: @green;
+    border-bottom-color: @green;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CALENDAR TOOLTIP — larger, more readable
+   ══════════════════════════════════════════════════════════════ */
+
+tooltip {
+    background: @crust;
+    border: 1px solid alpha(@lavender, 0.3);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+tooltip label {
+    color: @text;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    padding: 2px 4px;
+}
