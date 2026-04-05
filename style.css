@@ -1,127 +1,157 @@
-@import "mocha.css";
+/* ══════════════════════════════════════════════════════════════
+   CIRCUIT  —  Monochrome cyber / terminal HUD
+   Near-black base · Single teal accent · Square workspace dots
+   Two-strip layout: clock band above · module bar below
+   ══════════════════════════════════════════════════════════════ */
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 9px;
-    font-weight: 600;
+    font-size: 10px;
+    font-weight: 500;
     min-height: 0;
+    border-radius: 0;
 }
 
-/* ===============================
-   Waybar container
-   =============================== */
-window#waybar {
-    background: transparent;
-    color: @text;
-    padding: 0;
+window#waybar { background-color: transparent; color: #8899aa; }
+
+/* Bar backgrounds — waybar adds name as CSS class on window#waybar */
+window#waybar.clockbar {
+    background-color: #0a0e15;
+    border-bottom: 1px solid rgba(0,212,170,0.2);
 }
 
-/* ===============================
-   WORKSPACES — CYBER TABS
-   =============================== */
+window#waybar.modulebar {
+    background-color: #080b10;
+    border-bottom: 1px solid #0e1621;
+}
+
+/* ── Shared base ─────────────────────────────────────────────── */
+#cpu, #memory, #temperature,
+#custom-powerprofile, #custom-hypridle,
+#custom-weather, #custom-uptime,
+#backlight, #pulseaudio, #custom-network,
+#bluetooth, #battery, #clock {
+    padding: 0 11px;
+    margin: 0;
+    background-color: transparent;
+    border: none;
+    border-right: 1px solid #0e1621;
+    transition: background-color 100ms ease;
+}
+
+#battery  { border-right: none; padding-right: 14px; }
+#clock    { border-right: none; border-left: none; }
+
+#cpu:hover, #memory:hover, #custom-powerprofile:hover,
+#custom-hypridle:hover, #pulseaudio:hover,
+#custom-network:hover, #bluetooth:hover, #battery:hover {
+    background-color: rgba(0,212,170,0.04);
+}
+
+/* ── Clock strip modules ─────────────────────────────────────── */
+#clock {
+    color: #00d4aa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#custom-weather {
+    color: #4895ef;
+    border-right: none;
+    font-size: 10px;
+    padding-left: 14px;
+}
+
+#custom-uptime {
+    color: #1e3a4a;
+    border-right: none;
+    font-size: 10px;
+    padding-right: 14px;
+}
+
+/* ── Workspace dots ──────────────────────────────────────────── */
+#workspaces { margin: 0; padding: 0 8px; }
+
 #workspaces button {
-    padding: 2px 12px;
-    margin: 3px 4px;
-
-    background: #000000;
-    border-radius: 999px;
-    border: 1px solid #00f7ff;
-
-    color: #00f7ff;
-    text-shadow: 0 0 6px #00f7ff;
-
-    transition:
-        background-color 120ms linear,
-        box-shadow 120ms linear,
-        opacity 120ms linear;
+    padding: 1px 8px;
+    margin: 4px 2px;
+    background-color: transparent;
+    border-radius: 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #2d4a6e;
+    font-size: 10px;
+    font-weight: 500;
+    transition: color 130ms ease, border-color 130ms ease, background-color 130ms ease;
 }
 
 #workspaces button:hover {
-   opacity:0.85;
+    color: #4895ef;
+    background-color: rgba(72,149,239,0.06);
 }
 
-/* Active workspace — dual tone */
 #workspaces button.active {
-    color: @teal;
-    font-weight: 600;
-    padding: 0px 16px;
-
-    background:
-        linear-gradient(@crust, @crust) padding-box,
-        linear-gradient(180deg, #CFFF04, #AD0AFD) border-box;
-
-    border: 1px solid transparent;
+    color: #00d4aa;
+    font-weight: 700;
+    background-color: rgba(0,212,170,0.10);
+    border-bottom: 2px solid #00d4aa;
+    border-radius: 2px;
+    padding: 1px 10px;
 }
 
-
-/* ===============================
-   Center clock (standalone pill)
-   =============================== */
-#clock {
-    margin: 3px 6px;
-    padding: 3px 14px;
-
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid @peach;
-
-    color: @peach;
-    font-weight: 600;
+#workspaces button.urgent {
+    color: #ff4d6d;
+    border-bottom: 2px solid #ff4d6d;
+    background-color: rgba(255,77,109,0.08);
 }
 
+/* ── Module bar left cluster ─────────────────────────────────── */
+#cpu          { color: #00d4aa; }
+#memory       { color: #4895ef; }
+#temperature  { color: #e2b714; }
+#temperature.critical { color: #ff4d6d; }
 
-/* ===============================
-   Right-side pills (outlined)
-   =============================== */
-#cpu,
-#memory,
-#backlight,
-#battery,
-#network,
-#bluetooth,
-#pulseaudio {
-    margin: 3px 4px;
-    padding: 5px 10px;
+#custom-powerprofile         { color: #2d3748; font-weight: 600; }
+#custom-powerprofile.performance { color: #ff4d6d; }
+#custom-powerprofile.balanced    { color: #e2b714; }
+#custom-powerprofile.power-saver { color: #00d4aa; }
 
-    background: @crust;
-    border-radius: 999px;
-    border: 1px solid;
+#custom-hypridle             { color: #1e3a4a; }
+#custom-hypridle.active      { color: #00d4aa; }
+#custom-hypridle.inhibited   { color: #e2b714; }
+
+/* ── Module bar right cluster ────────────────────────────────── */
+#backlight  { color: #e2b714; }
+
+#pulseaudio       { color: #4895ef; }
+#pulseaudio.muted { color: #1a2233; }
+
+#custom-network              { color: #00d4aa; }
+#custom-network.disabled,
+#custom-network.disconnected { color: #1a2233; }
+#custom-network.ethernet     { color: #4895ef; }
+
+#bluetooth          { color: #4895ef; }
+#bluetooth.disabled,
+#bluetooth.off      { color: #1a2233; }
+
+#battery                          { color: #00d4aa; }
+#battery.charging, #battery.plugged { color: #4895ef; }
+#battery.warning:not(.charging)   { color: #e2b714; }
+#battery.critical:not(.charging)  { color: #ff4d6d; }
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+tooltip {
+    background-color: #0a0e15;
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 4px;
+    padding: 8px 12px;
 }
 
-/* ===============================
-   Accent mapping (Catppuccin)
-   =============================== */
-#cpu {
-    color: @lavender;
-    border-color: @lavender;
-}
-
-#memory {
-    color: @blue;
-    border-color: @blue;
-}
-
-#bluetooth {
-    color: @sky;
-    border-color: @sky;
-}
-
-#backlight {
-    color: @yellow;
-    border-color: @yellow;
-}
-
-#battery {
-    color: @green;
-    border-color: @green;
-}
-
-#network {
-    color: @teal;
-    border-color: @teal;
-}
-
-#pulseaudio {
-    color: @mauve;
-    border-color: @mauve;
+tooltip label {
+    color: #8899aa;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    padding: 2px 4px;
 }

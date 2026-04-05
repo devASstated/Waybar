@@ -1,90 +1,174 @@
-{
-  "layer": "top",
-  "position": "bottom",
-  "height": 28,
+// Circuit — waybar config
 
-  "modules-left": [
-    "clock",
-    "cpu",
-    "memory",
-    "backlight"
-  ],
-
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
-
-  "modules-right": [
-    "bluetooth",
-    "pulseaudio",
-    "network",
-    "battery"
-  ],
-
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{id}"
+[
+  {
+    "name": "clockbar",
+    "layer": "top",
+    "position": "top",
+    "height": 22,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "modules-left": [
+      "custom/weather"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "custom/uptime"
+    ],
+    "custom/weather": {
+      "exec": "~/.config/waybar/scripts/weather.sh",
+      "interval": 1800,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "xdg-open https://wttr.in"
+    },
+    "clock": {
+      "format": "{:%a %d %b    %I:%M %p}",
+      "interval": 60,
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "on-click": "bash ~/.config/waybar/scripts/calendar-popup.sh",
+      "calendar": {
+        "mode": "month",
+        "on-scroll": 1,
+        "weeks-pos": "left",
+        "format": {
+          "months": "<span color='#00d4aa'><b>{}</b></span>",
+          "days": "<span color='#8899aa'>{}</span>",
+          "weeks": "<span color='#1a2233'>W{}</span>",
+          "weekdays": "<span color='#4895ef'><b>{}</b></span>",
+          "today": "<span color='#00d4aa'><b><u>{}</u></b></span>"
+        }
+      }
+    },
+    "custom/uptime": {
+      "exec": "~/.config/waybar/scripts/uptime.sh",
+      "interval": 60,
+      "format": "{}",
+      "tooltip": false
+    }
   },
-
-  "clock": {
-    "format": "{:%a %d %b  %I:%M %p}",
-    "interval": 60,
-    "tooltip": false
-  },
-
-  "cpu": {
-    "format": "  {usage}%",
-    "interval": 5,
-    "tooltip": false
-  },
-
-  "memory": {
-    "format": "  {percentage}%",
-    "interval": 15,
-    "tooltip": false
-  },
-
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "󰃠  {percent}%",
-    "tooltip": false
-  },
-
-  "bluetooth": {
-    "format": "",
-    "format-connected": " {num_connections}",
-    "format-disabled": "󰂲",
-    "tooltip": false
-  },
-
-  "battery": {
-  "format": "  {capacity}%",
-  "format-charging": "  {capacity}%",
-  "format-plugged": "  {capacity}%",
-  "format-full": "  FULL",
-
-  "interval": 30,
-
-  "states": {
-    "warning": 30,
-    "critical": 15
-  },
-
-  "tooltip": false
-},
-
-  "network": {
-    "format-wifi": "  {essid} {signalStrength}%",
-    "format-ethernet": "󰈀  ETH",
-    "format-disconnected": "  OFF",
-    "tooltip": false
-  },
-
-  "pulseaudio": {
-  "format": "  {volume}%",
-  "format-muted": "  MUT",
-  "signal": 8,
-  "tooltip": false
+  {
+    "name": "modulebar",
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "modules-left": [
+      "cpu",
+      "memory",
+      "temperature",
+      "custom/powerprofile",
+      "custom/hypridle"
+    ],
+    "modules-center": [
+      "hyprland/workspaces"
+    ],
+    "modules-right": [
+      "backlight",
+      "pulseaudio",
+      "custom/network",
+      "bluetooth",
+      "battery"
+    ],
+    "cpu": {
+      "format": "󰍛 {usage}%",
+      "interval": 5,
+      "tooltip": false,
+      "on-click": "kitty --class=btop -e btop"
+    },
+    "memory": {
+      "format": "󰺫 {percentage}%",
+      "interval": 15,
+      "tooltip": false,
+      "on-click": "kitty --class=btop -e btop"
+    },
+    "temperature": {
+      "hwmon-path": [
+        "/sys/class/hwmon/hwmon0/temp1_input",
+        "/sys/class/hwmon/hwmon1/temp1_input",
+        "/sys/class/hwmon/hwmon2/temp1_input"
+      ],
+      "critical-threshold": 85,
+      "interval": 10,
+      "format": "󰔏 {temperatureC}°C",
+      "format-critical": "󰔅 {temperatureC}°C",
+      "tooltip": false
+    },
+    "custom/powerprofile": {
+      "exec": "~/.config/waybar/scripts/powerprofile.sh",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/powerprofile-toggle.sh && pkill -SIGRTMIN+8 waybar",
+      "signal": 8
+    },
+    "custom/hypridle": {
+      "exec": "~/.config/waybar/scripts/hypridle.sh status",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/hypridle.sh toggle && pkill -SIGRTMIN+9 waybar",
+      "signal": 9
+    },
+    "hyprland/workspaces": {
+      "disable-scroll": true,
+      "all-outputs": true,
+      "format": "{id}",
+      "on-click": "activate"
+    },
+    "backlight": {
+      "device": "intel_backlight",
+      "format": "󰃟 {percent}%",
+      "scroll-step": 5,
+      "tooltip": false
+    },
+    "pulseaudio": {
+      "format": "󰕾 {volume}%",
+      "format-muted": "󰝟 MUT",
+      "scroll-step": 5,
+      "tooltip": false,
+      "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "on-click-right": "pavucontrol"
+    },
+    "custom/network": {
+      "exec": "~/.config/waybar/scripts/network-status.sh",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/wifi-toggle.sh && sleep 1 && pkill -SIGRTMIN+10 waybar",
+      "on-click-right": "kitty --class=nmtui -e nmtui",
+      "signal": 10
+    },
+    "bluetooth": {
+      "format": "󰂯",
+      "format-connected": "󰂯 {num_connections}",
+      "format-disabled": "󰂲",
+      "format-off": "󰂲",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/bt-toggle.sh",
+      "on-click-right": "blueman-manager"
+    },
+    "battery": {
+      "format": "󰁹 {capacity}%",
+      "format-charging": "󰂄 {capacity}%",
+      "format-plugged": "󰚥 {capacity}%",
+      "format-full": "󰚥 FULL",
+      "interval": 30,
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "tooltip": false
+    }
   }
-}
+]
