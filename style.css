@@ -13,18 +13,18 @@
 }
 
 window#waybar {
-    background: rgba(11, 11, 18, 0.94);
+    background-color: rgba(11, 11, 18, 0.94);
     color: #cdd6f4;
 }
 
-window#topbar {
+window#waybar.top {
+    min-height: 30px;
     border-bottom: 1px solid rgba(180, 190, 254, 0.18);
-    box-shadow: 0 1px 12px rgba(0,0,0,0.5);
 }
 
-window#bottombar {
+window#waybar.bottom {
+    min-height: 32px;
     border-top: 1px solid rgba(250, 179, 135, 0.18);
-    box-shadow: 0 -1px 12px rgba(0,0,0,0.5);
 }
 
 /* ── Workspaces ─────────────────────────────────────────────── */
@@ -33,40 +33,39 @@ window#bottombar {
 
 /* Inactive (occupied) — float, no border, no background */
 #workspaces button {
-    padding: 3px 12px;
-    margin: 5px 1px;
+    padding: 3px 13px;
+    margin: 4px 2px;
     min-width: 18px;
-    background: transparent;
-    border-radius: 3px;
+    background-color: transparent;
+    border-radius: 6px;
     border: none;
     border-bottom: 2px solid transparent;
-    color: #b4befe;
-    font-weight: 400;
-    transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+    color: #ff79c6;
+    font-weight: 500;
+    transition: color 140ms ease, background-color 140ms ease;
 }
 
 #workspaces button:hover {
-    color: #cdd6f4;
-    background: rgba(180,190,254,0.06);
+    color: #ff79c6;
+    background-color: rgba(247,126,192,0.07);
 }
 
-/* Active — underline + faint blue glow behind */
 #workspaces button.active {
-    padding: 3px 14px;
-    margin: 5px 1px;
+    padding: 3px 16px;
+    margin: 4px 2px;
     font-weight: 700;
-    color: #f38ba8;
-    background: rgba(137,180,250,0.30);
-    border-radius: 3px;
+    color: #80ffea;
+    background-color: rgba(137,220,235,0.18);
+    border-radius: 6px;
     border: none;
-    border-bottom: 2px solid #a6e3a1;
+    border-bottom: 2px solid #f77ec0;
 }
 
-/* Urgent */
 #workspaces button.urgent {
     color: #f38ba8;
+    background-color: rgba(243,139,168,0.10);
     border-bottom: 2px solid #f38ba8;
-    background: rgba(243,139,168,0.12);
+    border-radius: 6px;
 }
 
 /* ── Shared module base ──────────────────────────────────────── */
@@ -91,8 +90,8 @@ window#bottombar {
 /* ── Top bar ─────────────────────────────────────────────────── */
 
 #custom-weather {
-    color: #89dceb;
-    border-bottom-color: #89dceb;
+    color: #7aa2f7;/*#89dceb*/
+    border-bottom-color: #7aa2f7;/*#89dceb*/
     padding: 0 14px;
     font-weight: 600;
 }
@@ -106,13 +105,13 @@ window#bottombar {
 
 /* Inhibited: slow amber pulse — noticeable but not alarming */
 #custom-hypridle.inhibited {
-    color: #fab387;
-    border-bottom-color: #fab387;
+    color: #bd93f9;/*#fab387;*/
+    border-bottom-color: #bd93f9/*#fab387;*/
 }
 
 #clock {
-    color: #f5e0dc;
-    border-bottom-color: #f5e0dc;
+    color: #00ffc2;/*2#f5e0dc;*/
+    border-bottom-color: #00ffc2;/*#f5e0dc;*/
     padding: 0 16px;
     font-weight: 600;
 }
